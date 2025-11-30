@@ -1,0 +1,16 @@
+TP = 1
+TN = 90
+FP = 1
+FN = 8
+
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+Accuracy
+
+Error = (FN + FP) / (TP + TN + FP + FN)
+Error
+
+Precision = (TP) / (TP + FP)
+Precision
+
+Recall = (TP) / (TP + FN)
+Recall

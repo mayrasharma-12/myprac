@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('House Data.csv')
+
+df.head()
+
+df.dtypes
+
+numeric_df = df.select_dtypes(include=['int64', 'float64'])
+numeric_df.std()
+
+df.var(numeric_only=True)
+
+df.quantile([0.25, 0.50, 0.75], numeric_only = True)
+
+for column in numeric_df:
+    plt.figure()
+    plt.hist(numeric_df[column], bins=20, edgecolor='black')
+    plt.title(f"Frequency of {column}")
+    plt.xlabel(column)
+    plt.ylabel("frequency")
+    plt.show()
+

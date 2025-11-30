@@ -1,0 +1,40 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+data = sns.load_dataset('titanic')
+
+data.head()
+
+data.describe(include='all')
+
+#survival count
+sns.countplot(x='survived', data=data)
+plt.title('Countplot of survival')
+plt.show()
+
+#survived by gender
+sns.countplot(x='survived', hue='sex', data=data)
+plt.title('Countplot of survival by gender')
+plt.show()
+
+#survival by pclass
+sns.countplot(x='survived', hue='pclass', data=data)
+plt.title('Survival by pclass')
+plt.show()
+
+#age distribution
+sns.histplot(data['age'], kde=True)
+plt.title('age distribution')
+plt.show()
+
+#survival by age
+sns.boxplot(x='survived', y='age', data=data)
+plt.title('Survived by age')
+plt.show()
+
+
+#histogram for price
+sns.histplot(data['fare'], kde=True)
+plt.title('Price distribution')
+plt.show()
+

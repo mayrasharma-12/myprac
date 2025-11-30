@@ -1,0 +1,22 @@
+import pandas as pd
+
+df = pd.read_csv('Telecom Churn.csv')
+
+df.head()
+
+df.describe()
+
+df.min()
+
+df.max()
+
+df.mean(numeric_only=True)
+
+numeric_df = df.select_dtypes(include=['int64', 'float64'])
+numeric_df.max() - numeric_df.min()
+
+df.std(numeric_only=True)
+
+df.var(numeric_only=True)
+
+numeric_df.quantile([0.25, 0.50, 0.75])

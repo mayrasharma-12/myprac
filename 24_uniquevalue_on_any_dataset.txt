@@ -1,0 +1,21 @@
+import pandas as pd
+
+df= pd.read_csv('IRIS.csv')
+
+print("unique values counting:"  )
+print(df.nunique())
+
+print("data types :")
+print(df.dtypes)
+
+print("missing values:")
+print(df.isnull().sum())
+
+df.fillna(df.mean(numeric_only=True),inplace=True)
+
+for col in df.select_dtypes(include='object').columns:
+    df[col].fillna(df[col].mode()[0], inplace=True)
+
+
+print(df.isnull().sum())
+df.head()

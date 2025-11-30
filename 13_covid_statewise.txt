@@ -1,0 +1,25 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('Covid Vaccine Statewise.csv')
+
+df.head()
+
+df.describe()
+
+df.describe(include='object')
+
+numeric_df = df.select_dtypes(['int64', 'float64'])
+numeric_df.quantile([0.25,0.50,0.75])
+
+df.quantile([0.25,0.50,0.75], numeric_only=True)
+
+first_dose = df.groupby('State')['First Dose Administered'].sum()
+first_dose
+
+print(type(df))
+
+print(df.columns)
+
+df.groupby('State')['Second Dose Administered'].sum()
+

@@ -1,0 +1,10 @@
+import pandas as pd
+
+df = pd.read_csv('Covid Vaccine Statewise.csv')
+
+df.head()
+
+df['Female(Individuals Vaccinated)'].sum()
+
+df['Male(Individuals Vaccinated)'].sum()
+

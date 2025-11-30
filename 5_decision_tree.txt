@@ -1,0 +1,34 @@
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.read_csv('Lipstick.csv')
+
+df.head()
+
+df.dtypes
+
+le = {}
+for col in df.columns:
+    le[col] = LabelEncoder()
+    df[col] = le[col].fit_transform(df[col])
+
+le
+
+X = df.drop(['Buys', 'Id'], axis=1)
+y = df['Buys']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+test = pd.DataFrame({
+    'Age': ['<21'],
+    'Income': ['Low'],
+    'Gender': ['Female'],
+    'Ms': ['Married']
+})
+
+for col in test.columns:
+    test[col] = le[col].transform(test[col])
+
+prediction = model.predict(test)[0]

@@ -1,0 +1,19 @@
+import pandas as pd
+df= pd.read_csv('House Data.csv')
+df.head()
+
+df.dtypes
+
+df.describe
+
+stats=df.groupby('district')['NumberFloorsofBuilding'].mean()
+stats
+
+stats=df.groupby('district')['NumberFloorsofBuilding'].median()
+stats
+
+stats=df.groupby('district')['NumberFloorsofBuilding'].min()
+stats
+
+stats=df.groupby('district')['NumberFloorsofBuilding'].max()
+stats

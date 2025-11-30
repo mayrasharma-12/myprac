@@ -1,0 +1,47 @@
+import pandas as pd
+import numpy as np
+import math
+
+
+
+df = pd.read_csv("Lipstick.csv")  
+df.head()
+
+def entropy(column):
+    values, counts = np.unique(column, return_counts=True)
+    ent = 0
+    for i in range(len(values)):
+        p = counts[i] / np.sum(counts)
+        ent += -p * math.log2(p)
+    return ent
+
+
+
+def information_gain(data, feature, target="Buys"):
+    total_entropy = entropy(data[target])
+    vals, counts = np.unique(data[feature], return_counts=True)
+
+    weighted_entropy = 0
+    for i in range(len(vals)):
+        subset = data[data[feature] == vals[i]]
+        weighted_entropy += (counts[i] / np.sum(counts)) * entropy(subset[target])
+
+    ig = total_entropy - weighted_entropy
+    return ig
+
+
+target = "Buys"
+features = [col for col in df.columns if col != target]
+
+print("Information Gain for each feature:")
+gain_results = {}
+for feature in features:
+    gain = information_gain(df, feature, target)
+    gain_results[feature] = gain
+    print(f"{feature}: {gain:.5f}")
+
+
+root_node = max(gain_results, key=gain_results.get)
+print("\nROOT NODE of Decision Tree = ", root_node)
+
+

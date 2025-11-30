@@ -1,0 +1,33 @@
+import pandas as pd
+
+
+from sklearn.cluster import KMeans
+
+df= pd.read_csv('IRIS.csv')
+
+df.describe()
+
+df.describe(include='object')
+
+df.head()
+X=df.iloc[:,0:4]
+
+X
+
+Kmeans=KMeans(n_clusters=3 , n_init=1,init='random',max_iter=10,random_state=0)
+
+
+Kmeans.fit(X)
+
+
+Kmeans.cluster_centers_
+
+Kmeans.labels_
+
+Kmeans2=KMeans(n_clusters=4,n_init=1,init='random',max_iter=10,random_state=0)
+Kmeans2.fit(X)
+
+
+Kmeans2.cluster_centers_
+
+Kmeans2.labels_

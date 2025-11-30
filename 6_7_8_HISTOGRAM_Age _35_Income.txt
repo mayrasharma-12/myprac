@@ -1,0 +1,28 @@
+import pandas as pd
+!pip install sklearn
+from sklearn.tree import DecisionTreeClassifier
+import matplotlib.pyplot as plt
+data = pd.read_csv("Lipstick.csv")
+data.head()
+X=data[['Age','Income','Gender', 'Ms']]
+y=data['Buys']
+X= pd.get_dummies(X)
+
+clf = DecisionTreeClassifier()
+clf.fit(X,y)
+test1 = pd.DataFrame([['>35', 'Medium', 'Female', 'Married']],
+                     columns=['Age','Income','Gender','Ms'])
+test1=pd.get_dummies(test1).reindex(columns=X.columns, fill_value=0)
+print("decision for test1 :", clf.predict(test1)[0])
+col_='Age'
+
+plt.hist(data[col_], bins=10)
+plt.xlabel(col_)
+plt.ylabel('frequency')
+plt.title("histogram of :"+ col_)
+plt.show()
+
+test2=pd.DataFrame([['21-35','Low','Male','Married']],
+                   columns=['Age','Income','Gender','Ms'])
+test2= pd.get_dummies(test2).reindex(columns=X.columns ,fill_value=0)
+print("dec fr test2:" + clf.predict(test2)[0])

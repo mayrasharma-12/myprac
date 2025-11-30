@@ -1,0 +1,19 @@
+import pandas as pd
+
+df=pd.read_csv('IRIS.csv')
+df.head()
+
+stats=df.groupby('species')['sepal_length'].mean()
+stats
+
+stats=df.groupby('species')['sepal_length'].std()
+stats
+
+stats=df.groupby('species')['sepal_length'].min()
+stats
+
+stats=df.groupby('species')['sepal_length'].median()
+stats
+
+stats=df.groupby('species')['sepal_length'].max()
+stats

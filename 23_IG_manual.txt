@@ -1,0 +1,31 @@
+import pandas as pd
+import numpy as np
+from math import log2
+
+df = pd.read_excel('Age Table.xlsx')
+
+df.head()
+
+age_values, age_counts = np.unique(df['Age'], return_counts=True)
+age_values, age_counts
+
+def entropy(class_labels):
+    values, counts = np.unique(class_labels, return_counts=True)
+    total = counts.sum()
+    e = 0
+    for c in counts:
+        p = c / total
+        e -= p * log2(p)
+    return e
+
+H_S = entropy(df['Class'].values)
+
+weighted_remainder = 0
+
+for age in age_values:
+    subset = df[df['Age'] == age]['Class'].values
+    ent = entropy(subset)
+    weight = len(subset) / len(df)
+    weighted_remainder += weight * ent
+
+IG = H_S - weighted_remainder

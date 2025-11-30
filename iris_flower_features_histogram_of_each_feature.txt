@@ -1,0 +1,29 @@
+from sklearn.datasets import load_iris
+
+import pandas as pd
+import matplotlib.pyplot as plt
+df=pd.read_csv('IRIS.csv')
+
+iris=load_iris()
+
+df.head()
+
+df.describe()
+
+df.describe(include='object')
+
+df.dtypes
+
+for f in df.columns:
+    plt.figure()
+    plt.hist(df[f],bins=10,edgecolor='black')
+    plt.xlabel(f)
+    plt.ylabel('frequency')
+    plt.title("the title:" +f)
+    plt.show()
+    
+
+df.hist(bins=10, figsize=(10,6) , edgecolor='black')
+plt.suptitle("Histograms for Iris Dataset Features")
+plt.show()
+

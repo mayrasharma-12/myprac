@@ -1,0 +1,26 @@
+import numpy as np
+
+points=np.array([[2, 10] , [2, 5] ,[8, 4] ,[5, 8] ,[7,5] ,[6, 4] ,[1, 2]
+,[4, 9]])
+
+
+m1=np.array([2,10]) 
+m2=np.array([2,5])
+m3=np.array([6,4])
+
+centroids=[m1,m2,m3]
+
+clusters={0:[],1:[],2:[]}
+
+for p in points:
+    distances=[np.linalg.norm(p-c)for c in centroids]
+    ci=np.argmin(distances)
+    clusters[ci].append(p)
+
+clusters
+
+new_centroids=[]
+for i in range(2):
+    new_centroids.append(np.mean(clusters[i],axis=0))
+
+new_centroids

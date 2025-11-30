@@ -1,0 +1,18 @@
+import pandas as pd
+
+df = pd.read_csv("train.csv")
+
+df.head()
+
+df.iloc[6:9]
+
+df[['Name', 'Sex']].head()
+
+df.sort_values(by='Age', ascending=True).head()
+
+df.describe()
+
+df.describe(include='object')
+
+df.dtypes
+
